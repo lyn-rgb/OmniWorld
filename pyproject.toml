@@ -1,0 +1,31 @@
+[project]
+name = "oviclean"
+version = "0.1.0"
+description = "Readable Ovi wrapper project for control and training extensions"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.3",
+  "diffusers>=0.31",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "moviepy>=1.0",
+  "pillow>=9.0",
+  "tensorboard>=2.14",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oviclean*", "ovi*"]
+
+[tool.setuptools.package-data]
+ovi = [
+  "configs/**/*.json",
+  "configs/**/*.yaml",
+  "configs/**/*.yml",
+  "modules/mmaudio/ext/**/*.yml",
+  "modules/mmaudio/ext/**/*.yaml",
+]
